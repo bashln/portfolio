@@ -461,3 +461,43 @@ Nenhum overflow horizontal em nenhum tamanho (`scrollWidth` 10px menor que
 ### Pendente
 1. Link ou demo pública da Lista de Presentes (hoje "Privado").
 2. Print stylesheet e self-host das fontes.
+
+---
+
+## Iteração 13 — 2026-12-03 (tema claro/escuro seguindo o sistema)
+
+### O que mudou
+- `:root` passou a uma tabela única de tokens com `light-dark(light, dark)` e `color-scheme: light dark`. Sem escolha salva, o tema segue `prefers-color-scheme` e continua seguindo quando o SO muda.
+- Botão de tema no rodapé, ao lado do seletor de idioma, alterna claro/escuro e grava `bashln-theme` em `localStorage`. Valor salvo vence o sistema.
+- Bootstrap síncrono no `<head>`, antes do stylesheet, aplica `data-theme` quando há valor salvo. Elimina flash de tema errado no reload.
+- `meta[name=theme-color]` duplicado por media query (`#121110` escuro, `#f6f2ea` claro); o script sincroniza `media` e `content` com o tema ativo e cacheia o esquema de cada meta em `data-scheme`, porque `media` é reescrito a cada toggle.
+- `aria-label` do botão nomeia a ação no idioma ativo (`Ativar modo claro` / `Switch to dark mode`) e troca a cada toggle.
+- `.lang-toggle` foi envolvido em `.meta-actions` para dividir a linha com o botão de tema.
+
+### Decisão: `light-dark()` com fallback
+Um único bloco de tokens com `light-dark()` evita duplicar o mapa inteiro de cores em dois seletores (`[data-theme=light]` / `[data-theme=dark]`) que precisariam ser editados em sincronia. `color-scheme` resolve o valor e também acerta controles nativos (scrollbar, form controls). O bloco `@supports not (color: light-dark(#fff, #000))` repete a paleta escura original para navegadores sem a função, então a página continua legível em vez de herdar valores inválidos.
+
+Quatro tokens extras (`--accent-line-mid`, `--accent-line-emphasis`, `--accent-wash-emphasis`, `--wash-mid`) mantêm os alfas do tema escuro idênticos. O mapeamento direto colapsaria 0,45→0,38, 0,7→0,6, 0,18→0,16 e 0,05→0,04; os tokens extras evitam essa diferença.
+
+### Paleta clara e contraste medido
+Fundo `#f6f2ea`. Contraste WCAG calculado sobre ele:
+
+| Token | Cor | Contraste |
+|---|---|---|
+| `--text` | `#211e19` | 14.87:1 |
+| `--text-mid` | `#57503f` | 7.17:1 |
+| `--text-dim` | `#6b6457` | 5.25:1 |
+| `--accent` | `#855318` | 5.79:1 |
+| `--accent-hover` | `#6d4615` | 7.41:1 |
+| `--status` | `#4e7a35` | 4.52:1 |
+
+Todos passam AA. A paleta escura não mudou de valor computado; os literais antigos viraram tokens equivalentes.
+
+### Rejeitado
+- Blocos de token duplicados por tema: dobra a manutenção e desincroniza na primeira cor nova.
+- Tema só em JS, aplicando estilos inline: perde `prefers-color-scheme` antes do script, perde `color-scheme` nativo e cria flash.
+
+### Verificação
+- `make check`: html-validate, assets e i18n verdes.
+- `bin/trust-check .`: sem regressão contra o baseline.
+- Sem literal de cor fora de `:root`, do bloco `@supports` e da textura de grão.

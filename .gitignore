@@ -40,3 +40,5 @@ playwright-report/
 
 # Artefatos movidos em vez de deletados
 trash/
+
+.agents/trust/*.bak

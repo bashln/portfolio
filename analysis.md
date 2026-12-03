@@ -16,7 +16,7 @@ Portfolio pessoal single-page em HTML5 e CSS puro, sem build step. Objetivo: con
 - Tradução em runtime: `apply(lang)` percorre `[data-pt][data-en]` e `[data-aria-pt][data-aria-en]`; qualquer texto novo precisa dos dois atributos.
 - Texto dentro de elementos traduzidos não pode ter markup aninhado — o `textContent` apaga. Use nós separados (ex.: `<strong data-pt…>` + `<span data-pt…>`).
 - Layout: grid de duas colunas, sidebar sticky; quebra em 860px. Conteúdo passou de 900px de altura, então a página rola.
-- Contraste: `--text` 12.7:1, `--text-mid` 6.9:1, `--text-dim` 4.9:1 sobre `--bg` — todos passam AA.
+- Contraste sobre `--bg`: tema escuro — `--text` 12.7:1, `--text-mid` 6.9:1, `--text-dim` 4.9:1; tema claro sobre `#f6f2ea` — `--text` 14.87:1, `--text-mid` 7.17:1, `--text-dim` 5.25:1, `--accent` 5.79:1. Todos passam AA.
 - CV e links externos usam caminho relativo; funciona em GitHub Pages e em `file://`.
 
 ## Risks
