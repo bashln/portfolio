@@ -501,3 +501,33 @@ Todos passam AA. A paleta escura não mudou de valor computado; os literais anti
 - `make check`: html-validate, assets e i18n verdes.
 - `bin/trust-check .`: sem regressão contra o baseline.
 - Sem literal de cor fora de `:root`, do bloco `@supports` e da textura de grão.
+
+---
+
+## Iteração 14 — 2026-12-03 (vitrine de apps)
+
+### O que mudou
+- A seção Projetos virou Trabalho e ganhou uma grade bento. MeuGasto ocupa a largura toda com três telas reais; tcg-colecao e zelo ficam lado a lado com carrossel próprio; ecorota e Lista de Presentes entram como cards compactos.
+- Cada app tem ícone SVG, frase de valor, stack curta, links `Abrir app` e `Código`, e uma cor de identidade aplicada só no bloco do ícone.
+- O carrossel usa trilho com `scroll-snap`, setas de 24px, contador `1/3`, teclado (setas, Home, End) e nenhum autoplay.
+- Trabalho passou para antes de Experiência, e Sobre foi para depois. A sidebar ganhou uma linha de navegação que marca a seção ativa com `IntersectionObserver`.
+- Reveal por scroll só existe quando o JavaScript marca `<html class="js-reveal">`. Sem script, todo o conteúdo continua visível.
+- `alt` das capturas entrou no i18n por `data-alt-pt`/`data-alt-en`.
+- O card social foi refeito com uma moldura de telefone exibindo a tela inicial do MeuGasto.
+
+### Decisão: carrossel nativo com JS de reforço
+O trilho rola, encaixa e funciona sem JavaScript. O script só adiciona setas, contador e teclado, então uma falha de script não esconde captura nem trava navegação. O índice sai da fração de scroll (`scrollLeft / maxScroll`), não do número de slides, porque em 1440px duas telas e meia ficam visíveis e um passo por slide nunca alcançaria o fim.
+
+### Capturas
+Dez imagens convertidas para WebP 540x1200, qualidade 0.82, entre 20KB e 75KB, cerca de 340KB no total. Fontes: `meugasto`, `tcg-colecao` e `zelo`, com dados de exemplo. ecorota ficou sem carrossel porque a tela atual mostra aviso de permissão de localização e estado vazio.
+
+### Rejeitado
+- Autoplay: distrai, quebra leitor de tela e envelhece rápido.
+- Lightbox ou modal: esconde a prova atrás de um clique.
+- Palco único com abas por app: reduz a vitrine a um app por vez.
+- Carrossel de tela cheia como hero: empurra nome, disponibilidade e CV para baixo.
+
+### Verificação
+- `make check` verde: html-validate, 19 referências de asset e 85 pares de tradução.
+- Playwright, 25 checagens: ordem das seções, links dos três sites, 10 capturas, carrossel por clique e teclado, pontas desabilitadas, `alt` e `aria-label` traduzidos, navegação ativa, movimento reduzido, sem JavaScript, mobile 390px sem overflow.
+- Paridade do tema escuro mantida; nenhum token antigo mudou.

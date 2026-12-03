@@ -22,25 +22,21 @@
         color: #ddd3be;
         font-family: 'Figtree', system-ui, sans-serif;
         font-weight: 300;
-        padding: 84px 96px;
-        display: flex;
-        flex-direction: column;
+        padding: 68px 84px;
       }
 
-      /* Ambient glow — same as live site */
       body::before {
         content: '';
         position: absolute;
         inset: 0;
         background: radial-gradient(
-          ellipse 65% 55% at 18% 48%,
-          rgba(175, 115, 55, 0.07) 0%,
-          transparent 65%
+          ellipse 60% 60% at 78% 50%,
+          rgba(175, 115, 55, 0.1) 0%,
+          transparent 68%
         );
         pointer-events: none;
       }
 
-      /* Grain overlay */
       body::after {
         content: '';
         position: absolute;
@@ -55,13 +51,22 @@
         position: relative;
         z-index: 1;
         display: flex;
+        align-items: center;
+        gap: 56px;
+        height: 100%;
+      }
+
+      .copy {
+        display: flex;
         flex-direction: column;
+        flex: 1 1 auto;
+        min-width: 0;
         height: 100%;
       }
 
       .mark {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 15px;
+        font-size: 14px;
         letter-spacing: 0.22em;
         text-transform: uppercase;
         color: #8a8074;
@@ -73,7 +78,7 @@
       .mark::after {
         content: '';
         display: block;
-        width: 56px;
+        width: 48px;
         height: 1px;
         background: rgba(218, 200, 165, 0.13);
       }
@@ -83,34 +88,34 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        font-size: 13px;
-        letter-spacing: 0.14em;
+        font-size: 12px;
+        letter-spacing: 0.12em;
         color: #c4925a;
       }
 
       .status::before {
         content: '';
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
         background: #8fae72;
         box-shadow: 0 0 0 5px rgba(143, 174, 114, 0.14);
       }
 
       h1 {
-        margin-top: 54px;
+        margin-top: 46px;
         font-family: 'Fraunces', Georgia, serif;
         font-weight: 200;
         font-style: italic;
-        font-size: 112px;
+        font-size: 100px;
         line-height: 1.02;
         letter-spacing: -0.025em;
         color: #ddd3be;
       }
 
       .role {
-        margin-top: 18px;
-        font-size: 31px;
+        margin-top: 16px;
+        font-size: 27px;
         font-weight: 300;
         color: #a89b86;
       }
@@ -120,31 +125,31 @@
       }
 
       .stack {
-        margin-top: auto;
+        margin-top: 26px;
         display: flex;
         flex-wrap: wrap;
-        gap: 0 20px;
+        gap: 0 18px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 17px;
+        font-size: 16px;
         letter-spacing: 0.04em;
         color: #8a8074;
       }
 
       .stack span:not(:last-child)::after {
         content: '·';
-        margin-left: 20px;
+        margin-left: 18px;
         color: #5d564d;
       }
 
       .foot {
-        margin-top: 34px;
-        padding-top: 26px;
+        margin-top: auto;
+        padding-top: 24px;
         border-top: 1px solid rgba(218, 200, 165, 0.09);
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 15px;
+        font-size: 14px;
         letter-spacing: 0.05em;
         color: #8a8074;
       }
@@ -152,20 +157,52 @@
       .foot .url {
         color: #c4925a;
       }
+
+      .art {
+        flex: 0 0 226px;
+        transform: rotate(-4deg);
+      }
+
+      .phone {
+        width: 226px;
+        aspect-ratio: 9 / 19.5;
+        padding: 7px;
+        border-radius: 30px;
+        background: linear-gradient(150deg, #2b2824, #141312);
+        border: 1px solid rgba(218, 200, 165, 0.18);
+        box-shadow: 0 34px 70px rgba(0, 0, 0, 0.5);
+      }
+
+      .phone img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 24px;
+      }
     </style>
   </head>
   <body>
     <div class="frame">
-      <p class="mark">PORTFOLIO<span class="status">ABERTO A OPORTUNIDADES</span></p>
-      <h1>Leonam Duarte</h1>
-      <p class="role"><span>@bashln</span> · Desenvolvedor Júnior Full Stack / Frontend</p>
-      <p class="stack">
-        <span>Go</span><span>JavaScript</span><span>TypeScript</span
-        ><span>React</span><span>SQL Oracle</span><span>Linux</span>
-      </p>
-      <div class="foot">
-        <span>Caxias do Sul - RS · Remoto ou híbrido</span>
-        <span class="url">bashln.github.io/portfolio</span>
+      <div class="copy">
+        <p class="mark">PORTFOLIO<span class="status">ABERTO A OPORTUNIDADES</span></p>
+        <h1>Leonam Duarte</h1>
+        <p class="role">
+          <span>@bashln</span> · Desenvolvedor Júnior Full Stack / Frontend
+        </p>
+        <p class="stack">
+          <span>3 apps Android</span><span>código aberto</span
+          ><span>site próprio</span>
+        </p>
+        <div class="foot">
+          <span>Caxias do Sul - RS · Remoto ou híbrido</span>
+          <span class="url">bashln.github.io/portfolio</span>
+        </div>
+      </div>
+      <div class="art">
+        <div class="phone">
+          <img src="apps/meugasto/inicio.webp" alt="" />
+        </div>
       </div>
     </div>
   </body>
