@@ -8,7 +8,7 @@
 
 Acesse em [bashln.github.io/portfolio](https://bashln.github.io/portfolio/).
 
-Página pessoal estática, bilíngue e sem build step. Funciona como currículo técnico navegável, com CV em PDF para download. Quem abre entende o perfil, a stack e os projetos em poucos segundos, e alterna entre português e inglês sem recarregar.
+Página pessoal estática, bilíngue e sem build step. Funciona como currículo técnico navegável, com CV em PDF para download e uma vitrine visual dos apps, cada um com capturas reais e link para o site próprio. Quem abre entende o perfil, vê o produto funcionando e alterna entre português e inglês sem recarregar.
 
 ## Visão geral e problema resolvido
 
@@ -20,7 +20,9 @@ Currículo em PDF e perfil de rede social não mostram como a pessoa escreve có
 - **Duas colunas com uma única quebra estrutural.** O layout usa CSS Grid (`minmax(240px, 37%)` / `minmax(0, 63%)`) com a sidebar em `position: sticky` e `height: 100vh`. Abaixo de 860px a grade colapsa para uma coluna e a sidebar vira bloco estático. É um breakpoint real, não uma escada de media queries.
 - **Compressão vertical por altura de viewport.** Media queries em `max-height: 820px` e `760px` reduzem paddings, gaps e margens. Em 2026-11-19, o `scrollHeight` era de 1805px em 1440×900 e 1696px em 1366×768. O conteúdo cresceu com a experiência e o fecho de contato, então a página rola; as media queries só reduzem o desperdício.
 - **Design tokens em CSS custom properties, com tema claro e escuro.** Cores, bordas e famílias tipográficas vivem em `:root`, definidas com `light-dark()` e dirigidas por `color-scheme`, e os componentes consomem variáveis em vez de valores literais. Sem escolha salva, o tema segue `prefers-color-scheme` ao vivo; o botão no rodapé alterna e persiste a escolha em `localStorage`, e a escolha salva vence o sistema e sobrevive ao reload sem flash. As duas paletas atingem contraste WCAG AA no tamanho usado, e todo alvo interativo tem `:focus-visible`.
-- **i18n por atributos de dados, sem biblioteca.** Cada nó traduzível carrega `data-pt`/`data-en`, e um único `apply(lang)` percorre o DOM ajustando `textContent`, `<html lang>`, `<title>` e `meta[name=description]`. O mesmo mecanismo cobre atributos acessíveis via `data-aria-pt`/`data-aria-en`, o que evita o clássico `aria-label` fixo em inglês numa página em português.
+- **Vitrine de apps com carrossel nativo.** A seção Trabalho abre com o MeuGasto em largura total e três telas reais; tcg-colecao e zelo ficam lado a lado com carrossel próprio. O trilho usa `scroll-snap` do CSS e o JavaScript só acrescenta setas, contador, teclado e o estado ativo da navegação. Sem autoplay. As capturas são WebP 540x1200 com `loading="lazy"` e `alt` traduzido por `data-alt-pt`/`data-alt-en`.
+- **Movimento que não esconde conteúdo.** O reveal por scroll só existe com JavaScript, então a página sem script continua completa e visível. Todo o movimento desliga em `prefers-reduced-motion`, inclusive o scroll suave do carrossel e das âncoras.
+- **i18n por atributos de dados, sem biblioteca.** Cada nó traduzível carrega `data-pt`/`data-en`, e um único `apply(lang)` percorre o DOM ajustando `textContent`, `<html lang>`, `<title>` e `meta[name=description]`. O mesmo mecanismo cobre atributos acessíveis via `data-aria-pt`/`data-aria-en` e o texto alternativo das capturas via `data-alt-pt`/`data-alt-en`, o que evita o clássico `aria-label` fixo em inglês numa página em português.
 - **Preferência persistida com degradação segura.** O idioma vem de `?lang=`, depois de `localStorage`, depois do padrão `pt`. Todas as leituras e escritas de storage e de `URLSearchParams` estão em `try/catch`. Com storage bloqueado ou em modo privado, a página cai no padrão em vez de quebrar.
 - **Clipboard com caminho de fallback.** O botão de copiar e-mail usa `navigator.clipboard.writeText` quando disponível. Se a API faltar ou a permissão for recusada, ele usa `document.execCommand('copy')` sobre um `textarea` temporário. O retorno é anunciado por uma região `aria-live="polite"`, então leitor de tela também percebe a cópia.
 - **Acessibilidade como requisito, não enfeite.** Landmarks semânticos `aside`, `main`, `section` e `nav`, `role="group"` no agrupamento de stack, ícones decorativos com `aria-hidden`, scrollbar fina para sinalizar conteúdo excedente e `@media (prefers-reduced-motion: reduce)` desligando a animação de entrada e o pulso do indicador de disponibilidade.
@@ -34,6 +36,7 @@ Currículo em PDF e perfil de rede social não mostram como a pessoa escreve có
 ├── index.html                    # página completa: markup, meta tags, i18n e clipboard
 ├── assets/
 │   ├── style/style.css           # tokens, layout, componentes e media queries
+│   ├── apps/                     # capturas dos apps em WebP 540x1200
 │   ├── images/                   # favicons e og.png (1200×630)
 │   ├── cv/                       # CV em PDF servido pelo botão "Baixar CV"
 │   └── og-card.html              # fonte do card social usado para gerar og.png
