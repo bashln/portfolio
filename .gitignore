@@ -42,3 +42,6 @@ playwright-report/
 trash/
 
 .agents/trust/*.bak
+
+# pstack plan workspace
+.superpowers/
