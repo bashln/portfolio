@@ -164,6 +164,24 @@
             </p>
           </header>
 
+          <nav
+            class="section-nav"
+            aria-label="Seções"
+            data-aria-pt="Seções"
+            data-aria-en="Sections"
+          >
+            <a href="#trabalho" data-nav data-pt="Trabalho" data-en="Work"
+              >Trabalho</a
+            >
+            <a href="#experiencia" data-nav data-pt="Experiência" data-en="Experience"
+              >Experiência</a
+            >
+            <a href="#sobre" data-nav data-pt="Sobre" data-en="About">Sobre</a>
+            <a href="#contato" data-nav data-pt="Contato" data-en="Contact"
+              >Contato</a
+            >
+          </nav>
+
           <div class="stack-group" role="group" aria-label="Stack">
             <p class="stack stack-primary">
               <span>Go</span><span>JavaScript</span><span>TypeScript</span
@@ -270,31 +288,548 @@
         </div>
       </aside>
 
-      <main class="content">
-        <section class="section">
-          <h2 data-pt="Sobre" data-en="About">Sobre</h2>
+            <main class="content">
+        <section class="section" id="trabalho">
+          <h2 data-pt="Trabalho" data-en="Work">Trabalho</h2>
           <p
-            data-pt="Vim da eletrônica e hoje desenvolvo software. Cursando ADS (2º semestre) e certificado pelo bootcamp Full Stack Jr. (260h, Codifica+ / +praTi), com experiência prática em ambiente corporativo criando soluções internas: automações em Go, consultas e widgets em SQL Oracle, testes automatizados em JavaScript e integrações entre setores."
-            data-en="I come from electronics and now I build software. Studying Systems Analysis and Development (2nd semester) and certified by the Full Stack Jr. bootcamp (260h, Codifica+ / +praTi), with hands-on corporate experience building internal tools: Go automation, Oracle SQL queries and widgets, JavaScript automated tests, and cross-team integrations."
+            class="section-lead"
+            data-pt="Três apps Android com site próprio, mais um app web privado. Todos construídos por mim."
+            data-en="Three Android apps with their own sites, plus a private web app. All built by me."
           >
-            Vim da eletrônica e hoje desenvolvo software. Cursando ADS (2º
-            semestre) e certificado pelo bootcamp Full Stack Jr. (260h,
-            Codifica+ / +praTi), com experiência prática em ambiente corporativo
-            criando soluções internas: automações em Go, consultas e widgets em
-            SQL Oracle, testes automatizados em JavaScript e integrações entre
-            setores.
+            Três apps Android com site próprio, mais um app web privado. Todos
+            construídos por mim.
           </p>
-          <p
-            data-pt="Busco minha primeira oportunidade formal como Desenvolvedor Júnior (Full Stack ou Frontend), remoto ou híbrido/presencial em Caxias do Sul, RS."
-            data-en="Seeking my first formal role as a Junior Developer (Full Stack or Frontend) — remote, or hybrid/on-site in Caxias do Sul, RS, Brazil."
-          >
-            Busco minha primeira oportunidade formal como Desenvolvedor Júnior
-            (Full Stack ou Frontend), remoto ou híbrido/presencial em Caxias do
-            Sul, RS.
+
+          <div class="apps">
+            <article class="app app--feature" data-app="meugasto" data-reveal>
+              <div class="app-copy">
+                <header class="app-head">
+                  <span class="app-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
+                      <path d="M9 8h6M9 12h6" />
+                    </svg>
+                  </span>
+                  <div class="app-title">
+                    <h3>MeuGasto</h3>
+                    <p
+                      class="app-tagline"
+                      data-pt="Seu gasto do mês lido direto da nota fiscal."
+                      data-en="Your monthly spending, read straight from the receipt."
+                    >
+                      Seu gasto do mês lido direto da nota fiscal.
+                    </p>
+                  </div>
+                </header>
+                <p
+                  class="app-desc"
+                  data-pt="App Android local-first que lê o QR Code da NFC-e, extrai os itens via SEFAZ e mostra total, comparador de preços e relatórios. Sincronização opcional na nuvem."
+                  data-en="Local-first Android app that scans the NFC-e QR Code, parses items through SEFAZ, and shows totals, price comparison, and reports. Optional cloud sync."
+                >
+                  App Android local-first que lê o QR Code da NFC-e, extrai os
+                  itens via SEFAZ e mostra total, comparador de preços e
+                  relatórios. Sincronização opcional na nuvem.
+                </p>
+                <ul class="app-stack">
+                  <li>Kotlin</li>
+                  <li>Jetpack Compose</li>
+                  <li>Room</li>
+                  <li>ML Kit</li>
+                </ul>
+                <footer class="app-links">
+                  <a
+                    class="app-link app-link--primary"
+                    href="https://bashln.github.io/MeuGasto/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span data-pt="Abrir app" data-en="Open app">Abrir app</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    class="app-link"
+                    href="https://github.com/bashln/MeuGasto"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span data-pt="Código" data-en="Code">Código</span>
+                  </a>
+                </footer>
+              </div>
+              <div class="app-media">
+                <div class="shots" data-shots>
+                  <div
+                    class="shots-track"
+                    tabindex="0"
+                    role="group"
+                    aria-label="Capturas do MeuGasto"
+                    data-aria-pt="Capturas do MeuGasto"
+                    data-aria-en="MeuGasto screenshots"
+                  >
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/meugasto/inicio.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Tela inicial do MeuGasto com o total de gastos do mês"
+                        data-alt-pt="Tela inicial do MeuGasto com o total de gastos do mês"
+                        data-alt-en="MeuGasto home screen with the monthly spending total"
+                      />
+                    </figure>
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/meugasto/relatorios.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Relatórios de gastos por data e por mercado"
+                        data-alt-pt="Relatórios de gastos por data e por mercado"
+                        data-alt-en="Spending reports by date and by store"
+                      />
+                    </figure>
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/meugasto/comparador.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Comparador de preços por peso e volume"
+                        data-alt-pt="Comparador de preços por peso e volume"
+                        data-alt-en="Price comparison by weight and volume"
+                      />
+                    </figure>
+                  </div>
+                  <div class="shots-controls">
+                    <button
+                      type="button"
+                      class="shots-btn"
+                      data-dir="-1"
+                      aria-label="Captura anterior"
+                      data-aria-pt="Captura anterior"
+                      data-aria-en="Previous screenshot"
+                    >
+                      <span aria-hidden="true">←</span>
+                    </button>
+                    <span class="shots-count" aria-live="polite">1/3</span>
+                    <button
+                      type="button"
+                      class="shots-btn"
+                      data-dir="1"
+                      aria-label="Próxima captura"
+                      data-aria-pt="Próxima captura"
+                      data-aria-en="Next screenshot"
+                    >
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="app" data-app="tcg-colecao" data-reveal>
+              <div class="app-copy">
+                <header class="app-head">
+                  <span class="app-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <rect x="8" y="3" width="11" height="15" rx="1.5" />
+                      <path d="M5 6v13a2 2 0 0 0 2 2h9" />
+                    </svg>
+                  </span>
+                  <div class="app-title">
+                    <h3>tcg-colecao</h3>
+                    <p
+                      class="app-tagline"
+                      data-pt="Sua coleção de Pokémon com preço real."
+                      data-en="Your Pokémon collection with real prices."
+                    >
+                      Sua coleção de Pokémon com preço real.
+                    </p>
+                  </div>
+                </header>
+                <p
+                  class="app-desc"
+                  data-pt="Alternativa open source ao Collectr. Reconhece cartas pela câmera do celular, acompanha preços de mercado e sincroniza com a versão web no navegador."
+                  data-en="Open-source Collectr alternative. Recognizes cards with the phone camera, tracks market prices, and syncs with the browser version."
+                >
+                  Alternativa open source ao Collectr. Reconhece cartas pela
+                  câmera do celular, acompanha preços de mercado e sincroniza com
+                  a versão web no navegador.
+                </p>
+                <ul class="app-stack">
+                  <li>Kotlin</li>
+                  <li>Compose</li>
+                  <li>ML Kit</li>
+                  <li>IndexedDB</li>
+                </ul>
+                <footer class="app-links">
+                  <a
+                    class="app-link app-link--primary"
+                    href="https://bashln.github.io/tcg-colecao/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span data-pt="Abrir app" data-en="Open app">Abrir app</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    class="app-link"
+                    href="https://github.com/bashln/tcg-colecao"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span data-pt="Código" data-en="Code">Código</span>
+                  </a>
+                </footer>
+              </div>
+              <div class="app-media">
+                <div class="shots" data-shots>
+                  <div
+                    class="shots-track"
+                    tabindex="0"
+                    role="group"
+                    aria-label="Capturas do tcg-colecao"
+                    data-aria-pt="Capturas do tcg-colecao"
+                    data-aria-en="tcg-colecao screenshots"
+                  >
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/tcg-colecao/inicio.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Tela inicial do tcg-colecao com o valor da coleção"
+                        data-alt-pt="Tela inicial do tcg-colecao com o valor da coleção"
+                        data-alt-en="tcg-colecao home screen with the collection value"
+                      />
+                    </figure>
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/tcg-colecao/colecao.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Coleção de cartas com filtros de variante e condição"
+                        data-alt-pt="Coleção de cartas com filtros de variante e condição"
+                        data-alt-en="Card collection with variant and condition filters"
+                      />
+                    </figure>
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/tcg-colecao/cartas.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Lista de cartas com preços"
+                        data-alt-pt="Lista de cartas com preços"
+                        data-alt-en="Card list with prices"
+                      />
+                    </figure>
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/tcg-colecao/perfil.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Perfil com backup local e moeda padrão"
+                        data-alt-pt="Perfil com backup local e moeda padrão"
+                        data-alt-en="Profile with local backup and default currency"
+                      />
+                    </figure>
+                  </div>
+                  <div class="shots-controls">
+                    <button
+                      type="button"
+                      class="shots-btn"
+                      data-dir="-1"
+                      aria-label="Captura anterior"
+                      data-aria-pt="Captura anterior"
+                      data-aria-en="Previous screenshot"
+                    >
+                      <span aria-hidden="true">←</span>
+                    </button>
+                    <span class="shots-count" aria-live="polite">1/4</span>
+                    <button
+                      type="button"
+                      class="shots-btn"
+                      data-dir="1"
+                      aria-label="Próxima captura"
+                      data-aria-pt="Próxima captura"
+                      data-aria-en="Next screenshot"
+                    >
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="app" data-app="zelo" data-reveal>
+              <div class="app-copy">
+                <header class="app-head">
+                  <span class="app-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path d="M6 9a6 6 0 1 1 12 0c0 4 2 5 2 5H4s2-1 2-5Z" />
+                      <path d="M10 20a2 2 0 0 0 4 0" />
+                    </svg>
+                  </span>
+                  <div class="app-title">
+                    <h3>zelo</h3>
+                    <p
+                      class="app-tagline"
+                      data-pt="Lembretes que respeitam seu descanso."
+                      data-en="Reminders that respect your rest."
+                    >
+                      Lembretes que respeitam seu descanso.
+                    </p>
+                  </div>
+                </header>
+                <p
+                  class="app-desc"
+                  data-pt="App Android 100% offline para rotinas de remédio e água. Sem permissão de internet, notificações locais com ações rápidas e janela de silêncio que continua contando."
+                  data-en="100% offline Android app for medication and water routines. No internet permission, local notifications with quick actions, and a quiet window that keeps counting."
+                >
+                  App Android 100% offline para rotinas de remédio e água. Sem
+                  permissão de internet, notificações locais com ações rápidas e
+                  janela de silêncio que continua contando.
+                </p>
+                <ul class="app-stack">
+                  <li>TypeScript</li>
+                  <li>Capacitor</li>
+                  <li>Android</li>
+                </ul>
+                <footer class="app-links">
+                  <a
+                    class="app-link app-link--primary"
+                    href="https://bashln.github.io/zelo/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span data-pt="Abrir app" data-en="Open app">Abrir app</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    class="app-link"
+                    href="https://github.com/bashln/zelo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span data-pt="Código" data-en="Code">Código</span>
+                  </a>
+                </footer>
+              </div>
+              <div class="app-media">
+                <div class="shots" data-shots>
+                  <div
+                    class="shots-track"
+                    tabindex="0"
+                    role="group"
+                    aria-label="Capturas do zelo"
+                    data-aria-pt="Capturas do zelo"
+                    data-aria-en="zelo screenshots"
+                  >
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/zelo/home.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Tela inicial do zelo com a próxima rotina"
+                        data-alt-pt="Tela inicial do zelo com a próxima rotina"
+                        data-alt-en="zelo home screen with the next routine"
+                      />
+                    </figure>
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/zelo/card.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Rotina de remédio com ações de feito, adiar e pular"
+                        data-alt-pt="Rotina de remédio com ações de feito, adiar e pular"
+                        data-alt-en="Medication routine with done, snooze, and skip actions"
+                      />
+                    </figure>
+                    <figure class="shot">
+                      <img
+                        src="assets/apps/zelo/ajustes.webp"
+                        width="540"
+                        height="1200"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Ajustes de descanso e notificações"
+                        data-alt-pt="Ajustes de descanso e notificações"
+                        data-alt-en="Rest and notification settings"
+                      />
+                    </figure>
+                  </div>
+                  <div class="shots-controls">
+                    <button
+                      type="button"
+                      class="shots-btn"
+                      data-dir="-1"
+                      aria-label="Captura anterior"
+                      data-aria-pt="Captura anterior"
+                      data-aria-en="Previous screenshot"
+                    >
+                      <span aria-hidden="true">←</span>
+                    </button>
+                    <span class="shots-count" aria-live="polite">1/3</span>
+                    <button
+                      type="button"
+                      class="shots-btn"
+                      data-dir="1"
+                      aria-label="Próxima captura"
+                      data-aria-pt="Próxima captura"
+                      data-aria-en="Next screenshot"
+                    >
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="app app--compact" data-app="ecorota" data-reveal>
+              <div class="app-copy">
+                <header class="app-head">
+                  <span class="app-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <circle cx="5" cy="17" r="2" />
+                      <circle cx="19" cy="17" r="2" />
+                      <path d="M5 17c4 0 4-10 7-10s3 10 7 10" />
+                    </svg>
+                  </span>
+                  <div class="app-title">
+                    <h3>ecorota</h3>
+                    <p
+                      class="app-tagline"
+                      data-pt="Quanto sua direção economiza."
+                      data-en="How much your driving saves."
+                    >
+                      Quanto sua direção economiza.
+                    </p>
+                  </div>
+                  <span
+                    class="app-badge"
+                    data-pt="Pré-alpha"
+                    data-en="Pre-alpha"
+                    >Pré-alpha</span
+                  >
+                </header>
+                <p
+                  class="app-desc"
+                  data-pt="App offline-first que cruza GPS e acelerômetro para pontuar eficiência e estimar economia de combustível. Domínio em Kotlin puro testado na JVM."
+                  data-en="Offline-first app combining GPS and accelerometer data to score efficiency and estimate fuel savings. Pure Kotlin domain tested on the JVM."
+                >
+                  App offline-first que cruza GPS e acelerômetro para pontuar
+                  eficiência e estimar economia de combustível. Domínio em Kotlin
+                  puro testado na JVM.
+                </p>
+                <ul class="app-stack">
+                  <li>Kotlin</li>
+                  <li>OpenStreetMap</li>
+                  <li>Room</li>
+                </ul>
+                <footer class="app-links">
+                  <a
+                    class="app-link"
+                    href="https://github.com/bashln/ecorota"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span data-pt="Código" data-en="Code">Código</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <article class="app app--compact" data-app="presentes" data-reveal>
+              <div class="app-copy">
+                <header class="app-head">
+                  <span class="app-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path d="M4 9h16v11H4z" />
+                      <path d="M4 9V6h16v3M12 6v14" />
+                      <path d="M12 6S9 6 9 4.2 12 2.5 12 6Zm0 0s3 0 3-1.8S12 2.5 12 6Z" />
+                    </svg>
+                  </span>
+                  <div class="app-title">
+                    <h3 data-pt="Lista de Presentes" data-en="Gift Registry">
+                      Lista de Presentes
+                    </h3>
+                    <p
+                      class="app-tagline"
+                      data-pt="Lista com Pix, feita para família."
+                      data-en="Gift list with Pix, made for family."
+                    >
+                      Lista com Pix, feita para família.
+                    </p>
+                  </div>
+                  <span
+                    class="app-badge app-badge--muted"
+                    data-pt="Privado"
+                    data-en="Private"
+                    >Privado</span
+                  >
+                </header>
+                <p
+                  class="app-desc"
+                  data-pt="App web responsivo para listas de presentes, com limite de compra por item e pagamento por Pix QR Code."
+                  data-en="Responsive web app for gift registries with per-item purchase limits and Pix QR Code payment."
+                >
+                  App web responsivo para listas de presentes, com limite de
+                  compra por item e pagamento por Pix QR Code.
+                </p>
+                <ul class="app-stack">
+                  <li>React</li>
+                  <li>API REST</li>
+                  <li>Pix</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <p class="projects-note">
+            <span
+              data-pt="Também mantenho utilitários de terminal e temas Linux open source, como"
+              data-en="I also maintain open-source terminal tools and Linux themes, including"
+            >
+              Também mantenho utilitários de terminal e temas Linux open source,
+              como
+            </span>
+            <a
+              href="https://github.com/bashln/pomotui"
+              rel="noopener noreferrer"
+              target="_blank"
+              >pomotui</a
+            >,
+            <a
+              href="https://github.com/bashln/matteblack"
+              rel="noopener noreferrer"
+              target="_blank"
+              >matteblack</a
+            >
+            <span data-pt="e" data-en="and">e</span>
+            <a
+              href="https://github.com/bashln/dotfiles"
+              rel="noopener noreferrer"
+              target="_blank"
+              >dotfiles</a
+            >.
           </p>
         </section>
 
-        <section class="section">
+        <section class="section" id="experiencia">
           <h2 data-pt="Experiência" data-en="Experience">Experiência</h2>
           <article class="experience-item">
             <header class="experience-head">
@@ -397,7 +932,11 @@
               </li>
             </ul>
 
-            <p class="experience-subhead" data-pt="Histórico anterior" data-en="Earlier roles">
+            <p
+              class="experience-subhead"
+              data-pt="Histórico anterior"
+              data-en="Earlier roles"
+            >
               Histórico anterior
             </p>
             <ul class="history-list">
@@ -418,9 +957,7 @@
                   data-en="Assembly Supervisor"
                   >Supervisor de Montagem</span
                 >
-                <span class="history-org"
-                  >Vertex Indústria e Comércio</span
-                >
+                <span class="history-org">Vertex Indústria e Comércio</span>
                 <span class="history-period">08/2017 — 02/2021</span>
               </li>
               <li>
@@ -437,146 +974,30 @@
           </article>
         </section>
 
-        <section class="section">
-          <h2 data-pt="Projetos" data-en="Projects">Projetos</h2>
-          <ul class="projects">
-            <li class="project">
-              <div class="project-head">
-                <a
-                  href="https://github.com/bashln/MeuGasto"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span>MeuGasto</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </a>
-                <span class="project-stack"
-                  >Kotlin · Jetpack Compose · Room · Supabase · ML Kit</span
-                >
-              </div>
-              <p
-                data-pt="App Android local-first para controle de compras com leitura de QR Code da NFC-e, extração automática de itens via SEFAZ e sincronização opcional na nuvem."
-                data-en="Local-first Android expense tracker with NFC-e QR Code scanning, automated receipt parsing, and optional Supabase cloud sync."
-              >
-                App Android local-first para controle de compras com leitura de
-                QR Code da NFC-e, extração automática de itens via SEFAZ e
-                sincronização opcional na nuvem.
-              </p>
-            </li>
-
-            <li class="project">
-              <div class="project-head">
-                <span class="project-title">
-                  <span data-pt="Lista de Presentes" data-en="Gift Registry"
-                    >Lista de Presentes</span
-                  >
-                  <span
-                    class="project-badge project-badge--muted"
-                    data-pt="Privado"
-                    data-en="Private"
-                    >Privado</span
-                  >
-                </span>
-                <span class="project-stack"
-                  >React · JavaScript · API REST · Pix QR</span
-                >
-              </div>
-              <p
-                data-pt="Aplicação web responsiva para listas de presentes, com controle de limite de aquisição por item (1 a 100) e geração de pagamentos via Pix QR Code."
-                data-en="Responsive web app for gift registries with per-item purchase limits (1–100) and Pix QR Code payment generation."
-              >
-                Aplicação web responsiva para listas de presentes, com controle
-                de limite de aquisição por item (1 a 100) e geração de pagamentos
-                via Pix QR Code.
-              </p>
-            </li>
-
-            <li class="project">
-              <div class="project-head">
-                <a
-                  href="https://github.com/bashln/tcg-colecao"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span>tcg-colecao</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </a>
-                <span class="project-stack"
-                  >Kotlin · Jetpack Compose · Web (IndexedDB) · ML Kit</span
-                >
-              </div>
-              <p
-                data-pt="Alternativa gratuita e open source ao Collectr para coleções de cartas Pokémon, com reconhecimento no aparelho, acompanhamento de preços e versão web."
-                data-en="Free, open-source Collectr alternative for Pokémon TCG collections with on-device card scanning, price tracking, and a browser companion."
-              >
-                Alternativa gratuita e open source ao Collectr para coleções de
-                cartas Pokémon, com reconhecimento no aparelho, acompanhamento de
-                preços e versão web.
-              </p>
-            </li>
-
-            <li class="project">
-              <div class="project-head">
-                <a
-                  href="https://github.com/bashln/ecorota"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span>ecorota</span>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </a>
-                <span
-                  class="project-badge"
-                  data-pt="Pré-alpha"
-                  data-en="Pre-alpha"
-                  >Pré-alpha</span
-                >
-                <span class="project-stack"
-                  >Kotlin · Pure Domain · OpenStreetMap · Room</span
-                >
-              </div>
-              <p
-                data-pt="App offline-first que analisa direção via GPS e acelerômetro para pontuar eficiência e estimar economia de combustível, com domínio puro testado na JVM."
-                data-en="Offline-first Android app scoring driving efficiency from GPS and motion sensors to estimate fuel savings, backed by a pure-Kotlin tested domain module."
-              >
-                App offline-first que analisa direção via GPS e acelerômetro
-                para pontuar eficiência e estimar economia de combustível, com
-                domínio puro testado na JVM.
-              </p>
-            </li>
-          </ul>
-
-          <p class="projects-note">
-            <span
-              data-pt="Também mantenho utilitários de terminal e temas Linux open source, como"
-              data-en="I also maintain open-source terminal tools and Linux themes, including"
-            >
-              Também mantenho utilitários de terminal e temas Linux open source,
-              como
-            </span>
-            <a
-              href="https://github.com/bashln/pomotui"
-              rel="noopener noreferrer"
-              target="_blank"
-              >pomotui</a
-            >,
-            <a
-              href="https://github.com/bashln/matteblack"
-              rel="noopener noreferrer"
-              target="_blank"
-              >matteblack</a
-            >
-            <span data-pt="e" data-en="and">e</span>
-            <a
-              href="https://github.com/bashln/dotfiles"
-              rel="noopener noreferrer"
-              target="_blank"
-              >dotfiles</a
-            >.
+        <section class="section" id="sobre">
+          <h2 data-pt="Sobre" data-en="About">Sobre</h2>
+          <p
+            data-pt="Vim da eletrônica e hoje desenvolvo software. Cursando ADS (2º semestre) e certificado pelo bootcamp Full Stack Jr. (260h, Codifica+ / +praTi), com experiência prática em ambiente corporativo criando soluções internas: automações em Go, consultas e widgets em SQL Oracle, testes automatizados em JavaScript e integrações entre setores."
+            data-en="I come from electronics and now I build software. Studying Systems Analysis and Development (2nd semester) and certified by the Full Stack Jr. bootcamp (260h, Codifica+ / +praTi), with hands-on corporate experience building internal tools: Go automation, Oracle SQL queries and widgets, JavaScript automated tests, and cross-team integrations."
+          >
+            Vim da eletrônica e hoje desenvolvo software. Cursando ADS (2º
+            semestre) e certificado pelo bootcamp Full Stack Jr. (260h,
+            Codifica+ / +praTi), com experiência prática em ambiente corporativo
+            criando soluções internas: automações em Go, consultas e widgets em
+            SQL Oracle, testes automatizados em JavaScript e integrações entre
+            setores.
+          </p>
+          <p
+            data-pt="Busco minha primeira oportunidade formal como Desenvolvedor Júnior (Full Stack ou Frontend), remoto ou híbrido/presencial em Caxias do Sul, RS."
+            data-en="Seeking my first formal role as a Junior Developer (Full Stack or Frontend) — remote, or hybrid/on-site in Caxias do Sul, RS, Brazil."
+          >
+            Busco minha primeira oportunidade formal como Desenvolvedor Júnior
+            (Full Stack ou Frontend), remoto ou híbrido/presencial em Caxias do
+            Sul, RS.
           </p>
         </section>
 
-        <section class="section">
+        <section class="section" id="contato">
           <h2 data-pt="Formação & Contato" data-en="Education & Contact">
             Formação &amp; Contato
           </h2>
@@ -732,6 +1153,10 @@
           });
         }
 
+        initShots();
+        initReveal();
+        initNav();
+
         if (themeMedia) {
           var onSystemThemeChange = function () {
             if (!savedTheme()) setTheme(systemTheme(), false);
@@ -839,6 +1264,144 @@
           reflectTheme();
         }
 
+        function initShots() {
+          document.querySelectorAll('[data-shots]').forEach(function (shots) {
+            var track = shots.querySelector('.shots-track');
+            var slides = shots.querySelectorAll('.shot');
+            var count = shots.querySelector('.shots-count');
+            var prev = shots.querySelector('[data-dir="-1"]');
+            var next = shots.querySelector('[data-dir="1"]');
+            if (!track || slides.length === 0) return;
+
+            var reduced =
+              window.matchMedia &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function step() {
+              var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+              return slides[0].getBoundingClientRect().width + gap;
+            }
+
+            function update() {
+              var max = track.scrollWidth - track.clientWidth;
+              var x = Math.max(0, Math.min(track.scrollLeft, max));
+              var current =
+                max > 1
+                  ? Math.round((x / max) * (slides.length - 1)) + 1
+                  : slides.length;
+              if (count) count.textContent = current + '/' + slides.length;
+              if (prev) prev.disabled = x <= 3;
+              if (next) next.disabled = x >= max - 3;
+            }
+
+            function go(direction) {
+              track.scrollBy({
+                left: direction * step(),
+                behavior: reduced ? 'auto' : 'smooth'
+              });
+            }
+
+            if (prev) {
+              prev.addEventListener('click', function () {
+                go(-1);
+              });
+            }
+            if (next) {
+              next.addEventListener('click', function () {
+                go(1);
+              });
+            }
+
+            track.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+
+            track.addEventListener('keydown', function (event) {
+              if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                go(1);
+              } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                go(-1);
+              } else if (event.key === 'Home') {
+                event.preventDefault();
+                track.scrollTo({ left: 0, behavior: reduced ? 'auto' : 'smooth' });
+              } else if (event.key === 'End') {
+                event.preventDefault();
+                track.scrollTo({
+                  left: track.scrollWidth,
+                  behavior: reduced ? 'auto' : 'smooth'
+                });
+              }
+            });
+
+            update();
+          });
+        }
+
+        function initReveal() {
+          var items = document.querySelectorAll('[data-reveal]');
+          if (items.length === 0 || !('IntersectionObserver' in window)) return;
+
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                var siblings = el.parentNode
+                  ? Array.prototype.indexOf.call(el.parentNode.children, el)
+                  : 0;
+                el.style.setProperty(
+                  '--reveal-delay',
+                  Math.min(Math.max(siblings, 0), 3) * 70 + 'ms'
+                );
+                el.classList.add('is-in');
+                observer.unobserve(el);
+              });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+          );
+
+          html.classList.add('js-reveal');
+          items.forEach(function (el) {
+            observer.observe(el);
+          });
+        }
+
+        function initNav() {
+          var links = document.querySelectorAll('a[data-nav]');
+          if (links.length === 0 || !('IntersectionObserver' in window)) return;
+
+          var pairs = [];
+          links.forEach(function (link) {
+            var section = document.getElementById(
+              link.getAttribute('href').slice(1)
+            );
+            if (section) pairs.push({ link: link, section: section });
+          });
+          if (pairs.length === 0) return;
+
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var pair = pairs.find(function (item) {
+                  return item.section === entry.target;
+                });
+                if (!pair) return;
+                pairs.forEach(function (item) {
+                  item.link.removeAttribute('aria-current');
+                });
+                pair.link.setAttribute('aria-current', 'true');
+              });
+            },
+            { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+          );
+
+          pairs.forEach(function (item) {
+            observer.observe(item.section);
+          });
+        }
+
         function apply(lang) {
           currentLang = lang;
           html.setAttribute('lang', lang === 'pt' ? 'pt-br' : 'en');
@@ -863,6 +1426,15 @@
               el.setAttribute(
                 'aria-label',
                 lang === 'pt' ? el.dataset.ariaPt : el.dataset.ariaEn
+              );
+            });
+
+          document
+            .querySelectorAll('[data-alt-pt][data-alt-en]')
+            .forEach(function (el) {
+              el.setAttribute(
+                'alt',
+                lang === 'pt' ? el.dataset.altPt : el.dataset.altEn
               );
             });
 
