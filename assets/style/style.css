@@ -1,19 +1,69 @@
 /* ── Tokens ────────────────────────────────────────────── */
 :root {
-  --bg:           #121110;
-  --border:       rgba(218, 200, 165, 0.07);
-  --border-mid:   rgba(218, 200, 165, 0.13);
+  color-scheme: light dark;
 
-  --text:         #ddd3be;
-  --text-mid:     #a89b86;
-  --text-dim:     #8a8074;
+  --bg:                 light-dark(#f6f2ea, #121110);
+  --border:             light-dark(rgba(60, 50, 35, 0.14), rgba(218, 200, 165, 0.07));
+  --border-mid:         light-dark(rgba(60, 50, 35, 0.24), rgba(218, 200, 165, 0.13));
 
-  --accent:       #c4925a;
-  --accent-hover: #d4a46a;
+  --text:               light-dark(#211e19, #ddd3be);
+  --text-mid:           light-dark(#57503f, #a89b86);
+  --text-dim:           light-dark(#6b6457, #8a8074);
+
+  --accent:             light-dark(#8a5a1f, #c4925a);
+  --accent-hover:       light-dark(#6d4615, #d4a46a);
+  --accent-line:        light-dark(rgba(138, 90, 31, 0.45), rgba(196, 146, 90, 0.38));
+  --accent-line-mid:    light-dark(rgba(138, 90, 31, 0.5), rgba(196, 146, 90, 0.45));
+  --accent-line-strong: light-dark(rgba(138, 90, 31, 0.65), rgba(196, 146, 90, 0.6));
+  --accent-line-emphasis: light-dark(rgba(138, 90, 31, 0.8), rgba(196, 146, 90, 0.7));
+  --accent-wash:        light-dark(rgba(138, 90, 31, 0.09), rgba(196, 146, 90, 0.08));
+  --accent-wash-strong: light-dark(rgba(138, 90, 31, 0.16), rgba(196, 146, 90, 0.16));
+  --accent-wash-emphasis: light-dark(rgba(138, 90, 31, 0.2), rgba(196, 146, 90, 0.18));
+  --accent-badge:       light-dark(rgba(138, 90, 31, 0.12), rgba(196, 146, 90, 0.1));
+
+  --wash:               light-dark(rgba(60, 50, 35, 0.05), rgba(218, 200, 165, 0.04));
+  --wash-mid:           light-dark(rgba(60, 50, 35, 0.06), rgba(218, 200, 165, 0.05));
+  --frame:              light-dark(rgba(60, 50, 35, 0.18), rgba(218, 200, 165, 0.18));
+
+  --status:             light-dark(#4e7a35, #8fae72);
+  --status-halo:        light-dark(rgba(78, 122, 53, 0.16), rgba(143, 174, 114, 0.14));
+  --glow:               light-dark(rgba(175, 115, 55, 0.07), rgba(175, 115, 55, 0.04));
 
   --ff-display: 'Fraunces', Georgia, serif;
   --ff-mono:    'JetBrains Mono', 'Courier New', monospace;
   --ff-body:    'Figtree', system-ui, sans-serif;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark']  { color-scheme: dark; }
+
+/* Legacy browsers without light-dark(): keep the original dark palette. */
+@supports not (color: light-dark(#fff, #000)) {
+  :root {
+    color-scheme: dark;
+    --bg: #121110;
+    --border: rgba(218, 200, 165, 0.07);
+    --border-mid: rgba(218, 200, 165, 0.13);
+    --text: #ddd3be;
+    --text-mid: #a89b86;
+    --text-dim: #8a8074;
+    --accent: #c4925a;
+    --accent-hover: #d4a46a;
+    --accent-line: rgba(196, 146, 90, 0.38);
+    --accent-line-mid: rgba(196, 146, 90, 0.45);
+    --accent-line-strong: rgba(196, 146, 90, 0.6);
+    --accent-line-emphasis: rgba(196, 146, 90, 0.7);
+    --accent-wash: rgba(196, 146, 90, 0.08);
+    --accent-wash-strong: rgba(196, 146, 90, 0.16);
+    --accent-wash-emphasis: rgba(196, 146, 90, 0.18);
+    --accent-badge: rgba(196, 146, 90, 0.1);
+    --wash: rgba(218, 200, 165, 0.04);
+    --wash-mid: rgba(218, 200, 165, 0.05);
+    --frame: rgba(218, 200, 165, 0.18);
+    --status: #8fae72;
+    --status-halo: rgba(143, 174, 114, 0.14);
+    --glow: rgba(175, 115, 55, 0.04);
+  }
 }
 
 /* ── Reset ─────────────────────────────────────────────── */
@@ -45,7 +95,7 @@ body::before {
   inset: 0;
   background: radial-gradient(
     ellipse 65% 55% at 18% 48%,
-    rgba(175, 115, 55, 0.04) 0%,
+    var(--glow) 0%,
     transparent 65%
   );
   pointer-events: none;
@@ -170,8 +220,8 @@ a:focus-visible {
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 50%;
-  background: #8fae72;
-  box-shadow: 0 0 0 3px rgba(143, 174, 114, 0.14);
+  background: var(--status);
+  box-shadow: 0 0 0 3px var(--status-halo);
   animation: pulse 3.2s ease-in-out infinite;
 }
 
@@ -291,9 +341,9 @@ a:focus-visible {
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 0.75rem;
-  border: 1px solid rgba(196, 146, 90, 0.38);
+  border: 1px solid var(--accent-line);
   border-radius: 3px;
-  background: rgba(196, 146, 90, 0.08);
+  background: var(--accent-wash);
   font-family: var(--ff-mono);
   font-size: 0.66rem;
   letter-spacing: 0.07em;
@@ -303,8 +353,8 @@ a:focus-visible {
 }
 
 .cv-cta:hover {
-  background: rgba(196, 146, 90, 0.16);
-  border-color: rgba(196, 146, 90, 0.6);
+  background: var(--accent-wash-strong);
+  border-color: var(--accent-line-strong);
   color: var(--text);
 }
 
@@ -366,7 +416,7 @@ a:focus-visible {
 
 .copy-btn.is-copied {
   color: var(--accent);
-  border-color: rgba(196, 146, 90, 0.45);
+  border-color: var(--accent-line-mid);
 }
 
 .copy-btn:focus-visible {
@@ -389,6 +439,50 @@ a:focus-visible {
 .year {
   display: inline-block;
 }
+
+.meta-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  background: none;
+  border: 0;
+  padding: 0.65rem 0.15rem;
+  margin: -0.65rem -0.15rem;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.theme-toggle:hover { color: var(--text-mid); }
+
+.theme-toggle:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme='light'] .theme-toggle .icon-sun { display: none; }
+:root[data-theme='light'] .theme-toggle .icon-moon { display: block; }
 
 .lang-toggle {
   display: inline-flex;
@@ -670,7 +764,7 @@ a:focus-visible {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  background: rgba(196, 146, 90, 0.1);
+  background: var(--accent-badge);
   border-radius: 3px;
   padding: 0.12em 0.45em;
 }
@@ -688,7 +782,7 @@ a:focus-visible {
 
 .project-badge--muted {
   color: var(--text-dim);
-  background: rgba(218, 200, 165, 0.05);
+  background: var(--wash-mid);
 }
 
 /* ── Education & contact ───────────────────────────────── */
@@ -757,18 +851,18 @@ a:focus-visible {
 .btn:hover {
   color: var(--text);
   border-color: var(--border-mid);
-  background: rgba(218, 200, 165, 0.04);
+  background: var(--wash);
 }
 
 .btn-primary {
-  border-color: rgba(196, 146, 90, 0.45);
-  background: rgba(196, 146, 90, 0.1);
+  border-color: var(--accent-line-mid);
+  background: var(--accent-badge);
   color: var(--text);
 }
 
 .btn-primary:hover {
-  border-color: rgba(196, 146, 90, 0.7);
-  background: rgba(196, 146, 90, 0.18);
+  border-color: var(--accent-line-emphasis);
+  background: var(--accent-wash-emphasis);
   color: var(--text);
 }
 
@@ -882,6 +976,6 @@ a:focus-visible {
 @media (min-width: 861px) {
   html {
     scrollbar-width: thin;
-    scrollbar-color: rgba(218, 200, 165, 0.18) transparent;
+    scrollbar-color: var(--frame) transparent;
   }
 }
