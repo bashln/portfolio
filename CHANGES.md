@@ -487,7 +487,7 @@ Fundo `#f6f2ea`. Contraste WCAG calculado sobre ele:
 | `--text` | `#211e19` | 14.87:1 |
 | `--text-mid` | `#57503f` | 7.17:1 |
 | `--text-dim` | `#6b6457` | 5.25:1 |
-| `--accent` | `#8a5a1f` | 5.28:1 |
+| `--accent` | `#855318` | 5.79:1 |
 | `--accent-hover` | `#6d4615` | 7.41:1 |
 | `--status` | `#4e7a35` | 4.52:1 |
 

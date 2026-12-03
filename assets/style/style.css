@@ -10,16 +10,16 @@
   --text-mid:           light-dark(#57503f, #a89b86);
   --text-dim:           light-dark(#6b6457, #8a8074);
 
-  --accent:             light-dark(#8a5a1f, #c4925a);
+  --accent:             light-dark(#855318, #c4925a);
   --accent-hover:       light-dark(#6d4615, #d4a46a);
-  --accent-line:        light-dark(rgba(138, 90, 31, 0.45), rgba(196, 146, 90, 0.38));
-  --accent-line-mid:    light-dark(rgba(138, 90, 31, 0.5), rgba(196, 146, 90, 0.45));
-  --accent-line-strong: light-dark(rgba(138, 90, 31, 0.65), rgba(196, 146, 90, 0.6));
-  --accent-line-emphasis: light-dark(rgba(138, 90, 31, 0.8), rgba(196, 146, 90, 0.7));
-  --accent-wash:        light-dark(rgba(138, 90, 31, 0.09), rgba(196, 146, 90, 0.08));
-  --accent-wash-strong: light-dark(rgba(138, 90, 31, 0.16), rgba(196, 146, 90, 0.16));
-  --accent-wash-emphasis: light-dark(rgba(138, 90, 31, 0.2), rgba(196, 146, 90, 0.18));
-  --accent-badge:       light-dark(rgba(138, 90, 31, 0.12), rgba(196, 146, 90, 0.1));
+  --accent-line:        light-dark(rgba(133, 83, 24, 0.45), rgba(196, 146, 90, 0.38));
+  --accent-line-mid:    light-dark(rgba(133, 83, 24, 0.5), rgba(196, 146, 90, 0.45));
+  --accent-line-strong: light-dark(rgba(133, 83, 24, 0.65), rgba(196, 146, 90, 0.6));
+  --accent-line-emphasis: light-dark(rgba(133, 83, 24, 0.8), rgba(196, 146, 90, 0.7));
+  --accent-wash:        light-dark(rgba(133, 83, 24, 0.09), rgba(196, 146, 90, 0.08));
+  --accent-wash-strong: light-dark(rgba(133, 83, 24, 0.16), rgba(196, 146, 90, 0.16));
+  --accent-wash-emphasis: light-dark(rgba(133, 83, 24, 0.2), rgba(196, 146, 90, 0.18));
+  --accent-badge:       light-dark(rgba(133, 83, 24, 0.12), rgba(196, 146, 90, 0.1));
 
   --wash:               light-dark(rgba(60, 50, 35, 0.05), rgba(218, 200, 165, 0.04));
   --wash-mid:           light-dark(rgba(60, 50, 35, 0.06), rgba(218, 200, 165, 0.05));
