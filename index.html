@@ -403,7 +403,7 @@
                       />
                     </figure>
                   </div>
-                  <div class="shots-controls">
+                  <div class="shots-controls" hidden>
                     <button
                       type="button"
                       class="shots-btn"
@@ -544,7 +544,7 @@
                       />
                     </figure>
                   </div>
-                  <div class="shots-controls">
+                  <div class="shots-controls" hidden>
                     <button
                       type="button"
                       class="shots-btn"
@@ -672,7 +672,7 @@
                       />
                     </figure>
                   </div>
-                  <div class="shots-controls">
+                  <div class="shots-controls" hidden>
                     <button
                       type="button"
                       class="shots-btn"
@@ -1272,6 +1272,9 @@
             var prev = shots.querySelector('[data-dir="-1"]');
             var next = shots.querySelector('[data-dir="1"]');
             if (!track || slides.length === 0) return;
+
+            var controls = shots.querySelector('.shots-controls');
+            if (controls) controls.hidden = false;
 
             var reduced =
               window.matchMedia &&
