@@ -336,7 +336,20 @@
                   <li>Room</li>
                   <li>ML Kit</li>
                 </ul>
-                <footer class="app-links">
+                <details class="app-note">
+                <summary>
+                  <span data-pt="Nota técnica" data-en="Technical note"
+                    >Nota técnica</span
+                  >
+                </summary>
+                <p
+                  data-pt="O leitor de NFC-e é a parte difícil. Cada estado tem portal próprio, então o app escolhe uma estratégia pela URL do QR Code, só permite hosts oficiais, bloqueia redirect para HTTP ou domínio externo e corta a resposta em 2 MB antes de validar o payload. A chave de acesso de 44 dígitos vira SHA-256 no aparelho, e a nuvem deriva o dono da compra no servidor, não do cliente."
+                  data-en="The NFC-e reader is the hard part. Each state runs its own portal, so the app picks a strategy from the QR Code URL, allows only official hosts, blocks redirects to HTTP or external domains, and caps the response at 2 MB before validating the payload. The 44-digit access key becomes a SHA-256 on device, and the server derives the purchase owner instead of trusting the client."
+                >
+                  O leitor de NFC-e é a parte difícil. Cada estado tem portal próprio, então o app escolhe uma estratégia pela URL do QR Code, só permite hosts oficiais, bloqueia redirect para HTTP ou domínio externo e corta a resposta em 2 MB antes de validar o payload. A chave de acesso de 44 dígitos vira SHA-256 no aparelho, e a nuvem deriva o dono da compra no servidor, não do cliente.
+                </p>
+              </details>
+              <footer class="app-links">
                   <a
                     class="app-link app-link--primary"
                     href="https://bashln.github.io/MeuGasto/"
@@ -465,7 +478,20 @@
                   <li>ML Kit</li>
                   <li>IndexedDB</li>
                 </ul>
-                <footer class="app-links">
+                <details class="app-note">
+                <summary>
+                  <span data-pt="Nota técnica" data-en="Technical note"
+                    >Nota técnica</span
+                  >
+                </summary>
+                <p
+                  data-pt="A sincronização opcional entre Android e web foi o problema real: Room e IndexedDB precisam convergir sem conta obrigatória e sem sobrescrever coleção. O domínio vive num módulo Kotlin puro testado na JVM, o OCR roda no aparelho e o Supabase só entra quando a pessoa ativa, com RLS e RPC para resolver conflito."
+                  data-en="Optional sync between Android and web was the real problem: Room and IndexedDB must converge without a mandatory account and without overwriting a collection. The domain lives in a pure Kotlin module tested on the JVM, OCR runs on device, and Supabase only joins when the person opts in, with RLS and a conflict RPC."
+                >
+                  A sincronização opcional entre Android e web foi o problema real: Room e IndexedDB precisam convergir sem conta obrigatória e sem sobrescrever coleção. O domínio vive num módulo Kotlin puro testado na JVM, o OCR roda no aparelho e o Supabase só entra quando a pessoa ativa, com RLS e RPC para resolver conflito.
+                </p>
+              </details>
+              <footer class="app-links">
                   <a
                     class="app-link app-link--primary"
                     href="https://bashln.github.io/tcg-colecao/"
@@ -605,7 +631,20 @@
                   <li>Capacitor</li>
                   <li>Android</li>
                 </ul>
-                <footer class="app-links">
+                <details class="app-note">
+                <summary>
+                  <span data-pt="Nota técnica" data-en="Technical note"
+                    >Nota técnica</span
+                  >
+                </summary>
+                <p
+                  data-pt="Android economiza bateria matando processo em segundo plano. O Zelo não declara permissão de internet e agenda notificações locais nativas pelo Capacitor. O detalhe difícil é a janela de descanso: o ciclo continua contando em silêncio e a notificação só sai na próxima instância válida, com duas políticas de agenda por rotina."
+                  data-en="Android saves battery by killing background processes. Zelo declares no internet permission and schedules native local notifications through Capacitor. The hard part is the quiet window: the cycle keeps counting silently and only fires on the next valid slot, with two scheduling policies per routine."
+                >
+                  Android economiza bateria matando processo em segundo plano. O Zelo não declara permissão de internet e agenda notificações locais nativas pelo Capacitor. O detalhe difícil é a janela de descanso: o ciclo continua contando em silêncio e a notificação só sai na próxima instância válida, com duas políticas de agenda por rotina.
+                </p>
+              </details>
+              <footer class="app-links">
                   <a
                     class="app-link app-link--primary"
                     href="https://bashln.github.io/zelo/"
@@ -740,7 +779,20 @@
                   <li>OpenStreetMap</li>
                   <li>Room</li>
                 </ul>
-                <footer class="app-links">
+                <details class="app-note">
+                <summary>
+                  <span data-pt="Nota técnica" data-en="Technical note"
+                    >Nota técnica</span
+                  >
+                </summary>
+                <p
+                  data-pt="O score não pode ser caixa-preta. GPS e acelerômetro viram eventos (aceleração brusca, frenagem, curva, excesso, marcha lenta), cada evento desconta pontos e a tela explica o que tirou nota. O domínio é Kotlin puro testado na JVM, e a build livre roda sem Play Services."
+                  data-en="The score cannot be a black box. GPS and accelerometer data become events (hard acceleration, braking, cornering, overspeed, idling), each event costs points, and the screen explains what took them. The domain is pure Kotlin tested on the JVM, and the libre build runs without Play Services."
+                >
+                  O score não pode ser caixa-preta. GPS e acelerômetro viram eventos (aceleração brusca, frenagem, curva, excesso, marcha lenta), cada evento desconta pontos e a tela explica o que tirou nota. O domínio é Kotlin puro testado na JVM, e a build livre roda sem Play Services.
+                </p>
+              </details>
+              <footer class="app-links">
                   <a
                     class="app-link"
                     href="https://github.com/bashln/ecorota"
@@ -1156,6 +1208,12 @@
         initShots();
         initReveal();
         initNav();
+
+        window.addEventListener('beforeprint', function () {
+          document.querySelectorAll('details').forEach(function (item) {
+            item.open = true;
+          });
+        });
 
         if (themeMedia) {
           var onSystemThemeChange = function () {

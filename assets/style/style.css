@@ -935,6 +935,57 @@ a:focus-visible {
   padding: 1.1rem;
 }
 
+.app-note {
+  border-top: 1px solid var(--border);
+  padding-top: 0.7rem;
+}
+
+.app-note summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  font-family: var(--ff-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  list-style: none;
+  cursor: pointer;
+}
+
+.app-note summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-note summary::before {
+  content: '+';
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.app-note[open] summary::before {
+  content: '−';
+}
+
+.app-note summary:hover {
+  color: var(--text-mid);
+}
+
+.app-note summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.app-note p {
+  margin: 0.7rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
 /* ── Screenshot carousel ───────────────────────────────── */
 .shots {
   min-width: 0;
@@ -1304,5 +1355,81 @@ html.js-reveal [data-reveal].is-in {
 
   html.js-reveal [data-reveal].is-in {
     animation: none;
+  }
+}
+
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  body::before,
+  .grain,
+  .shots,
+  .section-nav,
+  .theme-toggle,
+  .lang-toggle,
+  .meta-row,
+  .status-dot,
+  .copy-btn,
+  .cv-cta {
+    display: none;
+  }
+
+  .layout {
+    display: block;
+    max-width: none;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border: 0;
+    padding: 0 0 1.2rem;
+  }
+
+  .sidebar-inner {
+    gap: 0.9rem;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .apps {
+    display: block;
+  }
+
+  .app--feature {
+    display: block;
+  }
+
+  .app {
+    margin-bottom: 1rem;
+    background: none;
+    border-color: #bbb;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .app-note {
+    break-inside: avoid;
+  }
+
+  .app-link,
+  .btn {
+    border-color: #bbb;
+    background: none;
+  }
+
+  a {
+    color: #000;
   }
 }

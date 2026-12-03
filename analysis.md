@@ -22,6 +22,7 @@ Portfolio pessoal single-page em HTML5 e CSS puro, sem build step. Objetivo: con
 - Reveal: só ativa quando o JavaScript adiciona `js-reveal` ao `<html>`. Sem script, nada fica oculto.
 - Ordem das seções: Trabalho, Experiência, Sobre, Contato. A navegação da sidebar depende dos ids `#trabalho`, `#experiencia`, `#sobre` e `#contato`.
 - `alt` das capturas usa `data-alt-pt`/`data-alt-en` e é aplicado dentro de `apply(lang)`.
+- Nota técnica de cada app fica em `<details class="app-note">`, sem JavaScript. `beforeprint` abre todas as notas, e `@media print` remove carrossel, botões e controles.
 - CV e links externos usam caminho relativo; funciona em GitHub Pages e em `file://`.
 
 ## Risks
