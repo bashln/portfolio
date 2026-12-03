@@ -1276,6 +1276,7 @@
             var reduced =
               window.matchMedia &&
               window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var shown = null;
 
             function step() {
               var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
@@ -1289,7 +1290,10 @@
                 max > 1
                   ? Math.round((x / max) * (slides.length - 1)) + 1
                   : slides.length;
-              if (count) count.textContent = current + '/' + slides.length;
+              if (count && current !== shown) {
+                count.textContent = current + '/' + slides.length;
+                shown = current;
+              }
               if (prev) prev.disabled = x <= 3;
               if (next) next.disabled = x >= max - 3;
             }
