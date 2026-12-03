@@ -531,3 +531,18 @@ Dez imagens convertidas para WebP 540x1200, qualidade 0.82, entre 20KB e 75KB, c
 - `make check` verde: html-validate, 19 referências de asset e 85 pares de tradução.
 - Playwright, 25 checagens: ordem das seções, links dos três sites, 10 capturas, carrossel por clique e teclado, pontas desabilitadas, `alt` e `aria-label` traduzidos, navegação ativa, movimento reduzido, sem JavaScript, mobile 390px sem overflow.
 - Paridade do tema escuro mantida; nenhum token antigo mudou.
+
+
+---
+
+## Iteração 15 — 2026-12-03 (nota técnica e impressão)
+
+### O que mudou
+- Cada app ganhou uma nota técnica em `<details>`, com o problema de engenharia concreto daquele projeto. MeuGasto fala da estratégia por estado da NFC-e e do bloqueio de redirect; tcg-colecao fala da convergência Room/IndexedDB; zelo fala da janela de descanso com notificações locais; ecorota fala do score explicável.
+- `beforeprint` abre todas as notas, e `@media print` remove carrossel, botões de copiar e baixar CV, tema e idioma, evitando PDF com conteúdo escondido ou peso inútil.
+- O texto da nota é extraído dos READMEs dos próprios apps, sem inventar métrica.
+
+### Verificação
+- `make check`: 93 pares de tradução, 20 referências de asset.
+- Playwright: 4 notas, abre e fecha por teclado, texto em PT e EN, PDF gerado com as notas abertas.
+- Nenhum framework, nenhum script novo de build.
